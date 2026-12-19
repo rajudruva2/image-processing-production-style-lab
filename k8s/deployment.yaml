@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: image-processing
+  namespace: image-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: image-processing
+  template:
+    metadata:
+      labels:
+        app: image-processing
+    spec:
+      containers:
+        - name: image-processing
+          image: YOUR_DOCKERHUB_USERNAME/image-processing-lab:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            - name: PORT
+              value: "3000"
+            - name: DEFAULT_PARALLEL
+              value: "4"
+            - name: DEFAULT_MEGAPIXELS
+              value: "24"
+            - name: MAX_PARALLEL
+              value: "8"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "768Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10
