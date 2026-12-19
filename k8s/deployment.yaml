@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: image-processing
-          image: rajvam6806/image-processing-lab:v1
+          image: rajvam6806/image-processing-production-style-lab:v1
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
