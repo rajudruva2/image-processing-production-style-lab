@@ -71,7 +71,7 @@ curl -X POST "http://localhost:3000/jobs?durationSeconds=120&parallel=4&megapixe
 
 If the node is small, begin with `parallel=2&megapixels=12`. Increase gradually while observing metrics.
 
-## Student exercises
+##  exercises
 
 1. Run no jobs and observe low idle CPU usage.
 2. Start one job and observe CPU/memory.
